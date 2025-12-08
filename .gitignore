@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Node & editor
 node_modules/
 .vscode/
@@ -15,3 +16,22 @@ Thumbs.db
 
 # Git LFS attributes file
 .gitattributes
+=======
+# Node & editor
+node_modules/
+.vscode/
+.DS_Store
+*.log
+
+# build
+dist/
+
+# OS files
+Thumbs.db
+
+# Optional: large assets (uncomment if you prefer not to commit binary models)
+#assets/models/*.glb
+
+# Git LFS attributes file
+.gitattributes
+>>>>>>> origin/main
