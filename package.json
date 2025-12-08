@@ -10,6 +10,6 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "http-server": "^0.14.0"
+    "http-server": "^0.14.1"
   }
 }
