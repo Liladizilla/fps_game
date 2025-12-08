@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "description": "Small Three.js FPS demo",
   "main": "index.html",
-  "scripts": {
-    "start": "http-server ./ -p 8080",
-    "serve": "http-server ./ -p 8080"
-  },
   "author": "",
   "license": "MIT",
+  "scripts": {
+    "start": "serve -l 8080",
+    "serve": "serve -l 8080"
+  },
   "devDependencies": {
-    "http-server": "^0.14.1"
+    "serve": "^14.2.0"
   }
 }
