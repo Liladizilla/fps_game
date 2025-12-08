@@ -5,13 +5,13 @@
   "description": "Small Three.js FPS demo",
   "main": "index.html",
   "scripts": {
-    "start": "live-server --port=8080 --open=./index.html",
-    "serve": "live-server --port=8080"
+    "start": "http-server ./ -p 8080",
+    "serve": "http-server ./ -p 8080"
   },
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "live-server": "^1.2.0"
+    "http-server": "^0.14.0"
   }
 }
 =======
