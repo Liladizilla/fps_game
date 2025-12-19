@@ -1,7 +1,8 @@
-<<<<<<< HEAD
+/* Global */
 body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
 canvas { display: block; }
 
+/* Instructions overlay */
 #instructions {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     background: rgba(0,0,0,0.9); color: white; padding: 30px; border-radius: 10px;
@@ -9,19 +10,26 @@ canvas { display: block; }
 }
 #instructions.hidden { display: none; }
 
-#crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 20px; height: 20px; pointer-events: none; }
+/* Crosshair */
+#crosshair {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 20px; height: 20px; pointer-events: none;
+}
 #crosshair::before, #crosshair::after { content: ''; position: absolute; background: rgba(255,255,255,0.8); }
 #crosshair::before { width: 2px; height: 20px; left: 9px; }
 #crosshair::after { width: 20px; height: 2px; top: 9px; }
 
-#hit-marker { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 40px; height: 40px; pointer-events: none; opacity: 0; transition: opacity 0.1s; }
+/* Hit marker */
+#hit-marker {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 40px; height: 40px; pointer-events: none; opacity: 0; transition: opacity 0.1s;
+}
 #hit-marker.show { opacity: 1; }
 #hit-marker::before, #hit-marker::after { content: ''; position: absolute; background: red; width: 20px; height: 2px; }
 #hit-marker::before { top: 19px; left: 10px; transform: rotate(45deg); }
 #hit-marker::after { top: 19px; left: 10px; transform: rotate(-45deg); }
 
+/* HUD */
 #hud { position: absolute; top: 10px; left: 10px; color: white; font-size: 14px; }
 .hud-panel { background: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px;
     margin-bottom: 10px; border: 2px solid rgba(255,255,255,0.3); }
@@ -31,6 +39,7 @@ canvas { display: block; }
 #ammo-bar { background: rgba(50,50,50,0.8); }
 #ammo-fill { height: 100%; background: linear-gradient(to right, #ffaa00, #ffff00); transition: width 0.3s; }
 
+/* Inventory */
 #inventory {
     position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
     display: flex; gap: 10px;
@@ -43,6 +52,7 @@ canvas { display: block; }
 }
 .inv-slot.active { border-color: #00ff00; box-shadow: 0 0 10px rgba(0,255,0,0.5); }
 
+/* Game over modal */
 #game-over {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     background: rgba(0,0,0,0.95); color: white; padding: 40px; border-radius: 10px;
@@ -52,59 +62,6 @@ canvas { display: block; }
 #game-over button {
     margin-top: 20px; padding: 10px 30px; font-size: 16px; cursor: pointer;
     background: #00ff00; border: none; border-radius: 5px;
-=======
-body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; }
-canvas { display: block; }
-
-#instructions {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    background: rgba(0,0,0,0.9); color: white; padding: 30px; border-radius: 10px;
-    text-align: center; cursor: pointer; max-width: 400px; z-index: 100;
 }
-#instructions.hidden { display: none; }
 
-#crosshair { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 20px; height: 20px; pointer-events: none; }
-#crosshair::before, #crosshair::after { content: ''; position: absolute; background: rgba(255,255,255,0.8); }
-#crosshair::before { width: 2px; height: 20px; left: 9px; }
-#crosshair::after { width: 20px; height: 2px; top: 9px; }
-
-#hit-marker { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 40px; height: 40px; pointer-events: none; opacity: 0; transition: opacity 0.1s; }
-#hit-marker.show { opacity: 1; }
-#hit-marker::before, #hit-marker::after { content: ''; position: absolute; background: red; width: 20px; height: 2px; }
-#hit-marker::before { top: 19px; left: 10px; transform: rotate(45deg); }
-#hit-marker::after { top: 19px; left: 10px; transform: rotate(-45deg); }
-
-#hud { position: absolute; top: 10px; left: 10px; color: white; font-size: 14px; }
-.hud-panel { background: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px;
-    margin-bottom: 10px; border: 2px solid rgba(255,255,255,0.3); }
-#health-bar, #ammo-bar { width: 200px; height: 20px; background: rgba(100,0,0,0.8);
-    border-radius: 3px; overflow: hidden; margin-top: 5px; }
-#health-fill { height: 100%; background: linear-gradient(to right, #ff0000, #00ff00); transition: width 0.3s; }
-#ammo-bar { background: rgba(50,50,50,0.8); }
-#ammo-fill { height: 100%; background: linear-gradient(to right, #ffaa00, #ffff00); transition: width 0.3s; }
-
-#inventory {
-    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-    display: flex; gap: 10px;
-}
-.inv-slot {
-    width: 60px; height: 60px; background: rgba(0,0,0,0.7);
-    border: 2px solid rgba(255,255,255,0.3); border-radius: 5px;
-    display: flex; align-items: center; justify-content: center;
-    color: white; font-size: 12px; flex-direction: column;
-}
-.inv-slot.active { border-color: #00ff00; box-shadow: 0 0 10px rgba(0,255,0,0.5); }
-
-#game-over {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    background: rgba(0,0,0,0.95); color: white; padding: 40px; border-radius: 10px;
-    text-align: center; display: none; z-index: 200;
-}
-#game-over.show { display: block; }
-#game-over button {
-    margin-top: 20px; padding: 10px 30px; font-size: 16px; cursor: pointer;
-    background: #00ff00; border: none; border-radius: 5px;
->>>>>>> origin/main
-}
+/* End of stylesheet */
